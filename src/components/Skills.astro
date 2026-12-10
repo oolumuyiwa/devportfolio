@@ -14,10 +14,12 @@ const symbols = [
     <div class="about">
       <div class="section-head">
         <span class="tag">About</span>
-        <h2>A platform engineer in Seattle, and a frequent skydiver</h2>
+        <h2>{siteConfig.callSign}, in brief</h2>
       </div>
       <div class="about-body">
-        <p>{siteConfig.about}</p>
+        <div class="bio">
+          {siteConfig.about.map((para) => <p>{para}</p>)}
+        </div>
         <div class="off">
           <span class="mono off-label">Off duty</span>
           <ul>
@@ -57,6 +59,10 @@ const symbols = [
   }
   .about .section-head {
     margin-bottom: 0;
+  }
+  .bio {
+    display: grid;
+    gap: 1em;
   }
   .about-body p {
     margin: 0;
