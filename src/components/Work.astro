@@ -16,18 +16,26 @@ const channels = [
       <h2>Where apps and AI agents plug into Microsoft 365</h2>
     </div>
 
-    <article class="case">
+    <article class="case" id="case-apl">
       <div class="case-text">
         <h3>Re-architecting the App Package Library</h3>
         <p>
-          Every Microsoft 365 app ships a manifest that says what it can do. The App Package Library turns
-          that manifest into something each product team can use. It had grown on auto-generated classes and
-          AutoMapper, with logic copied for every partner, so a new manifest version meant thousands of
-          lines of near-identical code.
+          Every Microsoft 365 app ships a manifest that says what it can do, and the App Package Library turns
+          that manifest into something each product team can use. It was built on a code generator that
+          couldn't parse complex types or honor the inheritance relationships added in later JSON Schema
+          drafts. Each new manifest version meant thousands of lines of near-identical code, copied again
+          for every partner.
         </p>
         <p>
-          I rebuilt it around DOM-based parsing: the manifest is read once, each feature is defined in one place,
-          and every downstream partner reads from that single definition.
+          We replaced the generator with DOM-based parsing we control end to end. Each feature is defined
+          once, every partner reads from that single definition, and owning the whole pipeline gives us
+          telemetry on every library operation.
+        </p>
+        <p>
+          The migration was the hard part. We started from the most complete model, the one with every
+          manifest property mapped, and moved partners onto it. When a partner team was short on time or
+          people for a change that risky, we went into their repos and made it ourselves. Earning every
+          partner's confidence took as much communication as code.
         </p>
         <div class="readouts">
           <div><b>10,000 → 10</b><span>lines to add a manifest version</span></div>
@@ -64,16 +72,25 @@ const channels = [
       </figure>
     </article>
 
-    <article class="case flip">
+    <article class="case flip" id="case-mcp">
       <div class="case-text">
         <h3>Teams MCP Server for Work IQ</h3>
         <p>
-          I built the Model Context Protocol server that gives AI agents access to Microsoft Teams, exposing
-          25+ Teams messaging APIs as tools an agent can call.
+          I built the Model Context Protocol server that gives AI agents access to Microsoft Teams. One server,
+          three ways in: developers run it locally, apps and agents call it remotely, and it ships inside every
+          Microsoft 365 Copilot experience.
         </p>
         <p>
-          One server, three ways in. Developers run it locally, apps and agents call it remotely, and it ships
-          inside every Microsoft 365 Copilot experience.
+          Each of the 25+ Teams messaging APIs maps one-to-one to a tool. Large results, like long threads, are
+          trimmed and paginated to fit an agent's context, and tools that write, like sending a message, ask the
+          user to confirm first.
+        </p>
+        <p>
+          The hard part was auth. The same codebase runs as the signed-in user locally, acts on a user's behalf
+          remotely, and relies on the platform's sign-in inside Copilot. The surprise came once real agents used
+          it: they leaned on one tool even when another fit the task better. Fixing that took round after round
+          of rewriting and fine-tuning tool names and descriptions against our eval results, until agents
+          picked the best tool in each scenario.
         </p>
         <div class="readouts">
           <div><b>25+</b><span>Teams messaging APIs as agent tools</span></div>

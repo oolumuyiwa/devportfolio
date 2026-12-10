@@ -34,7 +34,11 @@ const legs = siteConfig.log;
                   {r.link && (
                     <>
                       {" "}
-                      <a href={r.link} target="_blank" rel="noopener noreferrer">See the schemas</a>
+                      {r.link.startsWith("#") ? (
+                        <a href={r.link}>{r.linkText}</a>
+                      ) : (
+                        <a href={r.link} target="_blank" rel="noopener noreferrer">{r.linkText}</a>
+                      )}
                     </>
                   )}
                 </p>
