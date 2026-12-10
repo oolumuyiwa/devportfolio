@@ -64,17 +64,21 @@ export const siteConfig = {
         {
           figure: "10,000 → 10",
           label: "lines to add a manifest version",
-          text: "Re-architected the App Package Library (C#/.NET), replacing auto-generated code, AutoMapper and per-partner duplicated logic with DOM-based manifest parsing. Each feature is now defined once for every downstream partner, and new-feature work dropped from 2 weeks to 2 hours.",
+          text: "Re-architected the App Package Library (C#/.NET) so each manifest feature is defined once for every downstream partner.",
+          link: "#case-apl",
+          linkText: "See case study ↑",
         },
         {
           figure: "25+",
           label: "Teams APIs exposed to agents",
-          text: "Built the Teams MCP Server for Work IQ (Python). It ships as a local MCP server, a remote MCP / REST / A2A endpoint, and inside every Microsoft 365 Copilot experience.",
+          text: "Built the Teams MCP Server for Work IQ (Python): one server, reached three ways.",
+          link: "#case-mcp",
+          linkText: "See case study ↑",
         },
         {
           figure: "90+",
           label: "manifest features shipped",
-          text: "Delivered features (C#/.NET, TypeScript, JSON Schema) enabling Copilot agents, agent skills, agent connectors and next-gen Teams channels for 12,000+ apps on a platform serving 222.7M Teams MAU.",
+          text: "Delivered features (C#/.NET, TypeScript, JSON Schema) enabling Copilot agents, agent skills, agent connectors and next-gen Teams channels for 12,000+ apps on a platform serving >200M Teams MAU.",
         },
         {
           figure: "1,000+",
@@ -91,6 +95,7 @@ export const siteConfig = {
           label: "public manifest schemas",
           text: "Own Microsoft 365's public app manifest JSON schemas on developer.microsoft.com and GitHub, which every app in the Microsoft 365 marketplace validates against.",
           link: "https://developer.microsoft.com/json-schemas",
+          linkText: "See the schemas",
         },
       ],
     },
