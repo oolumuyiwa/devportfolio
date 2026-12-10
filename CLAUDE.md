@@ -4,14 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a modern, minimalist portfolio template built with Astro and Tailwind CSS v4. It's designed to be easily customizable through a single configuration file while maintaining a clean, professional appearance.
-
-## Tech Stack
-
-- **Astro**: Static site generator
-- **Tailwind CSS v4**: Utility-first CSS framework using the new @tailwindcss/vite plugin
-- **TypeScript**: For type-safe configuration
-- **Tabler Icons**: Icon library
+Daniel Olumuyiwa's personal portfolio, built with Astro and Tailwind CSS v4 (originally forked from RyanFitzgerald/devportfolio, now redesigned). The design idea is a pilot's VFR sectional chart: the career is a magenta course line, roles are waypoints, and experience is a flight log.
 
 ## Development Commands
 
@@ -23,42 +16,17 @@ npm run preview   # Preview production build
 
 ## Architecture
 
-The project follows a component-based architecture with all customization centralized in `src/config.ts`:
+- `src/config.ts`: single source of truth for all content (route waypoints, flight log legs and rows, skills, about, social links). Edit content here, not in components.
+- `src/lib/chart.ts`: generates the hero chart SVG at build time (seeded terrain contours, water, grid ticks, compass rose, course line, data blocks, animated aircraft).
+- `src/components/`: Header, Hero (chart + legend panel), Work (two case studies with HTML diagrams), Log (flight log), Skills (about, off duty, skills legend), Footer (contact).
+- `src/styles/global.css`: design tokens (chart palette, light and dark via prefers-color-scheme) and shared classes (.wrap, .band, .section-head, .btn, .mono).
+- `public/resume.pdf`: web copy of the resume without the phone number.
 
-- **Components** (`src/components/`): Individual Astro components for each section (Hero, About, Projects, Experience, Education, Header, Footer)
-- **Main Layout** (`src/pages/index.astro`): Single-page layout that imports all components
-- **Configuration** (`src/config.ts`): Single source of truth for all content and customization
+## Conventions
 
-### Key Architectural Decisions
-
-1. **Single Configuration File**: All content is managed through `src/config.ts` to make customization simple
-2. **Conditional Rendering**: Sections automatically hide if their data is removed from the config
-3. **Component Independence**: Each section is a self-contained component that reads from the config
-4. **Accent Color System**: Single `accentColor` in config propagates throughout the site via CSS custom properties
-
-## Important Implementation Details
-
-- The site uses Tailwind CSS v4 with the Vite plugin configuration
-- No linting or testing framework is currently configured
-- All components are in `.astro` format (not React/Vue/etc)
-- The project uses IBM Plex Mono font loaded from Google Fonts
-- Social links in the config are all optional and will conditionally render
-
-## Working with Components
-
-When modifying components:
-1. Components read directly from the imported `siteConfig` object
-2. Use Tailwind utility classes for styling
-3. Maintain the existing monospace font aesthetic
-4. Use Tabler Icons for consistency with existing icons
-
-## Configuration Structure
-
-The `src/config.ts` exports a `siteConfig` object with these sections:
-- Basic info: name, title, description, accentColor
-- Social links: email, linkedin, twitter, github (all optional)
-- aboutMe: string
-- skills: string[]
-- projects: array of {name, description, link, skills}
-- experience: array of {company, title, dateRange, bullets}
-- education: array of {school, degree, dateRange, achievements}
+- Fonts: Overpass (display and text) and Overpass Mono (chart data, labels), from Google Fonts.
+- Colours come from CSS variables in global.css; magenta (`--magenta`) marks the course line and what matters most.
+- Below 1080px the hero switches to a stacked layout with a compact chart and an HTML waypoint list.
+- Asset URLs must be prefixed with `import.meta.env.BASE_URL` so the site works on both the custom domain (https://tomiwa.me, registered at Cloudflare) and `<user>.github.io/devportfolio`.
+- Deployment: `.github/workflows/deploy.yml` builds and publishes to GitHub Pages on push to `master`.
+- Do not commit the local `Daniel Olumuyiwa Resume.*` files; they contain the phone number and are gitignored.

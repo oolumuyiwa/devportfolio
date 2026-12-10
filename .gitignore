@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local resume copies (contain phone number)
+Daniel Olumuyiwa Resume.*

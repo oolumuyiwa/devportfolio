@@ -1,305 +1,268 @@
 ---
 import { siteConfig } from "../config";
+import { chartMarkup, W, H } from "../lib/chart";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const full = chartMarkup(siteConfig.route, "full");
+const compact = chartMarkup(siteConfig.route, "compact");
 ---
 
-<div
-  id="hero"
-  class="relative isolate overflow-hidden bg-white py-24 md:h-screen"
-  style={`--accent-color: ${siteConfig.accentColor}`}
->
-  <!-- Gradient overlay -->
-  <div
-    class="absolute inset-0 -z-10"
-    style={`background: radial-gradient(ellipse 800px 1200px at 0% 0%, ${siteConfig.accentColor}40 0%, ${siteConfig.accentColor}25 20%, ${siteConfig.accentColor}10 40%, rgba(255, 255, 255, 0.3) 70%, rgba(255, 255, 255, 0.8) 90%, white 100%)`}
-  >
-  </div>
+<section id="top" class="hero" aria-labelledby="hero-name">
   <svg
-    aria-hidden="true"
-    class="absolute inset-0 -z-10 size-full stroke-gray-200 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
-  >
-    <defs>
-      <pattern
-        x="50%"
-        y={-1}
-        id="0787a7c5-978c-4f66-83c7-11c213f99cb7"
-        width={200}
-        height={200}
-        patternUnits="userSpaceOnUse"
-      >
-        <path d="M.5 200V.5H200" fill="none"></path>
-      </pattern>
-      <pattern
-        id="programming-symbols"
-        x="0"
-        y="0"
-        width="400"
-        height="400"
-        patternUnits="userSpaceOnUse"
-      >
-        <text
-          x="50"
-          y="50"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="24"
-          transform="rotate(-15)">&lt;/&gt;</text
-        >
-        <text
-          x="150"
-          y="100"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="20"
-          transform="rotate(10)">{}</text
-        >
-        <text
-          x="250"
-          y="80"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="18"
-          transform="rotate(-5)">=&gt;</text
-        >
-        <text
-          x="100"
-          y="200"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="22"
-          transform="rotate(15)">[]</text
-        >
-        <text
-          x="300"
-          y="180"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="20"
-          transform="rotate(-10)">&lt;&gt;</text
-        >
-        <text
-          x="200"
-          y="250"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="24"
-          transform="rotate(5)">()</text
-        >
-        <text
-          x="50"
-          y="320"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="18"
-          transform="rotate(-8)">::</text
-        >
-        <text
-          x="350"
-          y="300"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="22"
-          transform="rotate(12)">==</text
-        >
-        <text
-          x="150"
-          y="350"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="20"
-          transform="rotate(-15)">++</text
-        >
-        <text
-          x="250"
-          y="370"
-          fill={siteConfig.accentColor}
-          font-family="monospace"
-          font-size="24"
-          transform="rotate(8)">;</text
-        >
-      </pattern>
-    </defs>
-    <rect
-      fill="url(#programming-symbols)"
-      width="100%"
-      height="100%"
-      opacity="0.2"></rect>
-    <rect
-      fill="url(#0787a7c5-978c-4f66-83c7-11c213f99cb7)"
-      width="100%"
-      height="100%"
-      stroke-width={0}></rect>
-  </svg>
-  <div class="h-full mx-auto p-8 sm:p-12 md:p-24 flex items-center">
-    <div>
-      <h2
-        class="text-pretty text-xl sm:text-2xl md:text-5xl font-bold tracking-tight text-gray-700 animate-fade-in"
-      >
-        Hello! 👋
-      </h2>
-      <h1
-        class="mt-6 sm:mt-8 md:mt-10 text-pretty text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-bold tracking-tight text-gray-800 animate-fade-in animation-delay-200"
-      >
-        I'm <span style={{ color: siteConfig.accentColor }}
-          >{siteConfig.name}</span
-        >
-      </h1>
-      <p
-        class="mt-4 sm:mt-6 md:mt-8 text-pretty text-base sm:text-lg md:text-xl/8 font-medium text-gray-600 animate-fade-in animation-delay-400"
-      >
-        {siteConfig.title}
-      </p>
+    class="chart chart-full"
+    viewBox={`0 0 ${W} ${H}`}
+    preserveAspectRatio="xMaxYMid slice"
+    role="img"
+    aria-label="Aeronautical chart with a magenta course line from Vassar College to Amazon Web Services to Microsoft"
+    set:html={full}
+  />
+
+  <div class="wrap stage">
+    <div class="legend">
+      <div class="legend-top mono">
+        <span>Career sectional</span>
+        <span>{siteConfig.coordinates}</span>
+      </div>
+      <h1 id="hero-name">{siteConfig.name}</h1>
+      <p class="role">{siteConfig.title}</p>
+      <p class="intro">{siteConfig.intro}</p>
+      <div class="actions">
+        {siteConfig.resume && (
+          <a class="btn btn-primary" href={`${base}${siteConfig.resume}`} target="_blank" rel="noopener noreferrer">
+            View resume
+          </a>
+        )}
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+      <dl class="key mono">
+        <div><dt><span class="k-route"></span></dt><dd>Course line: where I've worked</dd></div>
+        <div><dt><span class="k-wpt"></span></dt><dd>Waypoint: a role or school</dd></div>
+      </dl>
     </div>
   </div>
-  <div
-    class="absolute bottom-0 left-0 right-0 p-8 sm:p-12 md:p-24 flex gap-x-4 sm:gap-x-6 md:gap-x-8 text-gray-700 animate-fade-in animation-delay-600"
-  >
-    {
-      siteConfig.social?.email && (
-        <a
-          href={`mailto:${siteConfig.social.email}`}
-          aria-label="Email"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
-          >
-            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-            <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" />
-            <path d="M3 7l9 6l9 -6" />
-          </svg>
-        </a>
-      )
-    }
-    {
-      siteConfig.social?.linkedin && (
-        <a
-          href={siteConfig.social.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
-          >
-            <>
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M8 11v5" />
-              <path d="M8 8v.01" />
-              <path d="M12 16v-5" />
-              <path d="M16 16v-3a2 2 0 1 0 -4 0" />
-              <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" />
-            </>
-          </svg>
-        </a>
-      )
-    }
-    {
-      siteConfig.social?.twitter && (
-        <a
-          href={siteConfig.social.twitter}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Twitter"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
-          >
-            <>
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-              <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-            </>
-          </svg>
-        </a>
-      )
-    }
-    {
-      siteConfig.social?.github && (
-        <a
-          href={siteConfig.social.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          class="transition-colors duration-300 hover:text-[var(--accent-color)]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8"
-          >
-            <>
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
-            </>
-          </svg>
-        </a>
-      )
-    }
+
+  <div class="mobile-chart">
+    <svg
+      class="chart chart-compact"
+      viewBox="570 110 620 540"
+      preserveAspectRatio="xMidYMid meet"
+      aria-hidden="true"
+      set:html={compact}
+    />
+    <ol class="wpts wrap">
+      {siteConfig.route.map((w) => (
+        <li>
+          <span class="mono code">{w.code}</span>
+          <span class="nm">{w.name}</span>
+          <span class="dt">{w.detail}</span>
+        </li>
+      ))}
+    </ol>
   </div>
-</div>
+</section>
 
 <style>
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
+  .hero {
+    position: relative;
+    background: var(--land);
+    border-bottom: 2px solid var(--ink);
+  }
+  .chart-full {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .stage {
+    position: relative;
+    min-height: clamp(600px, 82vh, 780px);
+    display: flex;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    pointer-events: none;
+  }
+  .legend {
+    pointer-events: auto;
+    width: min(500px, 46%);
+    background: var(--panel);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    padding: 0 28px 24px;
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .legend-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 -28px 22px;
+    padding: 10px 28px;
+    border-bottom: 2px solid var(--ink);
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  h1 {
+    margin: 0;
+    font: 800 clamp(44px, 5.6vw, 72px)/1 "Overpass", system-ui, sans-serif;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .role {
+    margin: 10px 0 0;
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--magenta);
+  }
+  .intro {
+    margin: 14px 0 0;
+    color: var(--ink-2);
+    font-size: 17px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .key {
+    display: grid;
+    gap: 6px;
+    margin: 22px 0 0;
+    padding-top: 16px;
+    border-top: 1px dashed var(--rule);
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .key div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .key dt {
+    width: 34px;
+    display: flex;
+    justify-content: center;
+    flex: none;
+  }
+  .key dd {
+    margin: 0;
+  }
+  .k-route {
+    width: 34px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--magenta);
+  }
+  .k-wpt {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid var(--magenta);
+  }
+
+  :global(.chart .course) {
+    font: 700 15px "Overpass Mono", monospace;
+    fill: var(--magenta);
+    paint-order: stroke;
+    stroke: var(--halo);
+    stroke-width: 5px;
+  }
+  :global(.chart .b-code) {
+    font: 800 18px "Overpass Mono", monospace;
+    fill: var(--magenta);
+  }
+  :global(.chart .b-name) {
+    font: 700 14px "Overpass", sans-serif;
+    fill: var(--ink);
+  }
+  :global(.chart .b-detail) {
+    font: 400 13px "Overpass Mono", monospace;
+    fill: var(--ink-2);
+  }
+  :global(.chart .c-code) {
+    font: 800 34px "Overpass Mono", monospace;
+    fill: var(--magenta);
+    paint-order: stroke;
+    stroke: var(--halo);
+    stroke-width: 8px;
+  }
+  :global(.chart .plane-static) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.chart .plane-anim) {
+      display: none;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+    :global(.chart .plane-static) {
+      display: inline;
     }
   }
 
-  .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
-    opacity: 0;
+  .mobile-chart {
+    display: none;
   }
 
-  .animation-delay-200 {
-    animation-delay: 0.2s;
-  }
-
-  .animation-delay-400 {
-    animation-delay: 0.4s;
-  }
-
-  .animation-delay-600 {
-    animation-delay: 0.6s;
+  @media (max-width: 1080px) {
+    .chart-full {
+      display: none;
+    }
+    .stage {
+      min-height: 0;
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+    .legend {
+      width: 100%;
+      padding: 0 20px 20px;
+    }
+    .legend-top {
+      margin: 0 -20px 18px;
+      padding: 10px 20px;
+    }
+    .key {
+      display: none;
+    }
+    .mobile-chart {
+      display: block;
+      border-top: 2px solid var(--ink);
+    }
+    .chart-compact {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 620 / 540;
+    }
+    .wpts {
+      list-style: none;
+      margin: 0 auto;
+      padding-top: 4px;
+      padding-bottom: 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .wpts li {
+      display: grid;
+      grid-template-columns: 4.2em 1fr;
+      column-gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+    }
+    .wpts .code {
+      grid-row: span 2;
+      font-weight: 800;
+      color: var(--magenta);
+      font-size: 17px;
+      align-self: center;
+    }
+    .wpts .nm {
+      font-weight: 700;
+    }
+    .wpts .dt {
+      font-size: 14px;
+      color: var(--ink-2);
+    }
   }
 </style>

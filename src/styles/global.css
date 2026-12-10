@@ -1,5 +1,163 @@
+/* VOICE  personal site with an engineer's precision; calm, exact, a little playful
+   IDEA   a pilot's VFR sectional chart: the career is a magenta course line,
+          jobs are waypoints with data blocks, the experience is a flight log
+   PICTURE full-bleed chart in the hero (terrain contours, water, grid ticks,
+          compass rose, route with an aircraft flying it)
+   COLOUR chart paper ground, contour brown, sea blue, ink, course magenta;
+          at night the same chart under a red-free dark cockpit palette
+   TYPE   Overpass 800 for names and readouts, Overpass for text,
+          Overpass Mono for chart data blocks
+   LAYOUT desktop: chart full bleed with a legend panel at left;
+          phone: legend panel, then chart, then sections stacked */
+
 @import "tailwindcss";
 
+:root {
+  --paper: #fbfbf2;
+  --land: #f1ecd6;
+  --land-2: #e7dcb8;
+  --land-3: #dccb9b;
+  --contour: #a8551b;
+  --sea: #bfe3ee;
+  --sea-ink: #2a7fa8;
+  --ink: #13242e;
+  --ink-2: #3e5360;
+  --rule: #13242e26;
+  --magenta: #d6127e;
+  --panel: #ffffff;
+  --halo: #fbfbf2;
+  --on-accent: #ffffff;
+  --foot-bg: #13242e;
+  --foot-ink: #fbfbf2;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1c24;
+    --land: #11252f;
+    --land-2: #163039;
+    --land-3: #1c3a43;
+    --contour: #c98a52;
+    --sea: #0a3446;
+    --sea-ink: #7cc6e4;
+    --ink: #e8efe9;
+    --ink-2: #a9bcc2;
+    --rule: #e8efe92b;
+    --magenta: #ff4fa3;
+    --panel: #10222b;
+    --halo: #0d1c24;
+    --foot-bg: #06121a;
+    --foot-ink: #e8efe9;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  font-family: 'IBM Plex Mono', monospace;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 "Overpass", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(5vw, 16px);
+  padding-right: max(5vw, 16px);
+}
+
+.band {
+  padding-top: clamp(56px, 8vw, 112px);
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+
+.mono {
+  font-family: "Overpass Mono", ui-monospace, monospace;
+}
+
+.section-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+  max-width: 760px;
+}
+
+.section-head .tag {
+  font: 600 14px/1 "Overpass Mono", ui-monospace, monospace;
+  color: var(--magenta);
+}
+
+.section-head h2 {
+  margin: 0;
+  font: 800 clamp(32px, 4.4vw, 52px)/1.05 "Overpass", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--ink-2);
+  max-width: 64ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: var(--on-accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
 }

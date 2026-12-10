@@ -1,0 +1,151 @@
+---
+import { siteConfig } from "../config";
+const legs = siteConfig.log;
+---
+
+<section id="log" class="band log-band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Flight log</span>
+      <h2>Every leg so far, with the numbers it produced</h2>
+    </div>
+
+    <div class="legs">
+      {legs.map((leg, i) => (
+        <article class="leg">
+          <header class="leg-head">
+            <span class="mono leg-no">Leg {legs.length - i}</span>
+            <span class="mono code">{leg.code}</span>
+            <div class="who">
+              <h3>{leg.org}</h3>
+              <p>{leg.role}</p>
+            </div>
+            <span class="mono dates">{leg.dates}</span>
+          </header>
+          <ul class="rows">
+            {leg.rows.map((r) => (
+              <li>
+                <div class="readout">
+                  <b>{r.figure}</b>
+                  <span>{r.label}</span>
+                </div>
+                <p>
+                  {r.text}
+                  {r.link && (
+                    <>
+                      {" "}
+                      <a href={r.link} target="_blank" rel="noopener noreferrer">See the schemas</a>
+                    </>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .log-band {
+    background: var(--panel);
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+  .legs {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+  }
+  .leg {
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    background: var(--paper);
+  }
+  .leg-head {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 20px;
+    padding: 14px 20px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--land);
+  }
+  .leg-no {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .code {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--magenta);
+  }
+  .who h3 {
+    margin: 0;
+    font: 800 22px/1.15 "Overpass", sans-serif;
+  }
+  .who p {
+    margin: 2px 0 0;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+  .dates {
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--ink-2);
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: minmax(10em, 15em) minmax(0, 1fr);
+    gap: 8px 28px;
+    padding: 18px 20px;
+    align-items: baseline;
+  }
+  .rows li + li {
+    border-top: 1px solid var(--rule);
+  }
+  .readout b {
+    display: block;
+    font: 800 28px/1.1 "Overpass", sans-serif;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .readout span {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .rows p {
+    margin: 0;
+    max-width: 70ch;
+  }
+  .rows a {
+    color: var(--magenta);
+    font-weight: 700;
+  }
+  @media (max-width: 720px) {
+    .leg-head {
+      grid-template-columns: auto minmax(0, 1fr);
+      padding: 12px 16px;
+    }
+    .leg-no {
+      display: none;
+    }
+    .dates {
+      grid-column: 1 / -1;
+    }
+    .rows li {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 16px;
+    }
+    .readout b {
+      font-size: 24px;
+    }
+  }
+</style>
