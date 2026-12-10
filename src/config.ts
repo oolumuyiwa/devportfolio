@@ -36,8 +36,8 @@ export const siteConfig = {
   ],
   offDuty: [
     "Skydiving",
-    "Helicopter flight training",
     "Boxing",
+    "Running",
     "Yoga",
     "Chess",
     "Scrabble",
