@@ -2,6 +2,8 @@
 
 export const siteConfig = {
   name: "Daniel Olumuyiwa",
+  // What most people call him; shown as a pilot-style call sign in the hero.
+  callSign: "Tomiwa",
   title: "Software Engineer at Microsoft",
   description:
     "Daniel Olumuyiwa is a software engineer at Microsoft building the platform that lets apps and AI agents plug into Microsoft 365.",
@@ -24,8 +26,14 @@ export const siteConfig = {
     { code: "MSFT", name: "Microsoft", detail: "SWE · 2024 – now" },
   ],
 
-  about:
-    "I'm a software engineer on the Microsoft 365 App Package Library team in Seattle. Most of my work sits where apps, agents and Microsoft 365 meet: the manifest that says what an app or Copilot agent can do, the library that turns it into something every product team can use, and the MCP tooling that lets agents act in Teams. Before Microsoft I interned on the AWS Commerce Platform billing team. I studied computer science, with a correlate in mathematics, at Vassar.",
+  // One string per paragraph.
+  about: [
+    "I grew up in Nigeria, where I was quickly introduced to the abundant host of problems that still permeate the nation's landscape, academically and beyond. And I grew up with a fat itch to solve them. With no computer accessible to me whatsoever, math was how I scratched that itch.",
+    "And I was good at it. Good enough, at least, to earn a full ride to Vassar College.",
+    "At 17 I moved to upstate New York alone, where I'd spend the next four years essentially living on campus. There I met computer science for the first time, and the sheer vastness of the possibilities it promised and the challenges it posed turned my itch into a lifelong commitment.",
+    "Seattle is where I live now, though I'm still working out where to call home. Ironically, I'm the navigator my friends almost always charge with finding the way through unfamiliar terrain, hence the theme of this site. What I need no nudging to find my way to is the next thrill to chase, with nothing really off the table. A 10-miler at 2am in the middle of the woods? Check. Jumping out of a plane at 15,000 feet? Been there, done that.",
+    "But where I've found real fulfillment is in inspiring and fostering the growth of kids like young Tomiwa, with lofty dreams and not-so-lofty resources. The websites I'm building for schools in Ondo, Nigeria are baby steps toward that, and I'm excited to share updates on them, among other things I'm working on, here.",
+  ],
   offDuty: [
     "Skydiving",
     "Helicopter flight training",

@@ -22,6 +22,7 @@ const compact = chartMarkup(siteConfig.route, "compact");
         <span>Career sectional</span>
         <span>{siteConfig.coordinates}</span>
       </div>
+      <p class="callsign mono">Call sign <strong>{siteConfig.callSign}</strong></p>
       <h1 id="hero-name">{siteConfig.name}</h1>
       <p class="role">{siteConfig.title}</p>
       <p class="intro">{siteConfig.intro}</p>
@@ -101,6 +102,18 @@ const compact = chartMarkup(siteConfig.route, "compact");
     border-bottom: 2px solid var(--ink);
     font-size: 13px;
     color: var(--ink-2);
+  }
+  .callsign {
+    margin: 0 0 8px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .callsign strong {
+    margin-left: 6px;
+    color: var(--magenta);
+    font-weight: 700;
   }
   h1 {
     margin: 0;
