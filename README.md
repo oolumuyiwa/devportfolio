@@ -1,187 +1,57 @@
-<img width="1943" height="1093" alt="image" src="https://github.com/user-attachments/assets/cc2ff955-17c2-48c7-81c8-479a0f061850" />
+# tomiwa.me
 
-# DevPortfolio Template
+The personal site of Daniel Olumuyiwa, a software engineer at Microsoft in Seattle. Live at **[tomiwa.me](https://tomiwa.me)**.
 
-A modern, minimalist portfolio template built with Astro and Tailwind CSS. Perfect for developers looking to showcase their skills, experience, and projects in a clean, professional way.
+The site is designed as a pilot's VFR sectional chart. The career is a magenta course line, roles are waypoints, and experience is written up as a flight log.
 
-This was completely rebuilt from the ground up from V1. This template was built to be entirely ready to go with a quick config edit (see below) but also provides the ability to easily extend in whatever way you want.
+## What's on the page
 
-This template also comes with `CLAUDE.md` and `.cursor/rules` files for easy integration with your existing AI workflows.
+- **Hero chart:** an SVG sectional generated at build time, with seeded terrain contours, water, a compass rose, a course line from VSR to AWS to MSFT, and a plane that flies the route every 60 seconds.
+- **Work:** two case studies with diagrams, the App Package Library and the Teams MCP Server.
+- **Flight log:** each role as a leg, with key figures beside what was done.
+- **About and skills:** a short bio, interests outside work, and skills drawn as a chart legend.
+- **Contact:** email, LinkedIn and GitHub.
 
-> **📬 Connect & Share!**  
-> For questions and updates, feel free to reach out on [**X (Twitter)**](https://x.com/rfitzio).  
-> If you've built and published your personal site with this template, I'd love to see it! Send me a DM 🚀
+Light and dark themes follow the system setting. Below 1080px wide, the hero switches to a stacked layout with a compact chart.
 
-## Preview
+## Built with
 
-To view a live preview of the site, [click here](https://ryanfitzgerald.github.io/devportfolio/).
+- [Astro](https://astro.build/) 5, a static site generator
+- [Tailwind CSS](https://tailwindcss.com/) v4
+- TypeScript
+- Overpass and Overpass Mono from Google Fonts
 
-## Built With
-
-- **[Astro](https://astro.build/)** - Static site generator for modern web apps
-- **[Tailwind CSS v4](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[Tabler Icons](https://tabler.io/icons)** - Free and open source icons
-- **TypeScript** - For type-safe configuration
-
-## Updating the Template
-
-### Configuration
-
-The template is designed to be easily customizable through the `src/config.ts` file. This single file controls:
-
-- **Personal Information**: Name, title, description
-- **Accent Color**: Primary color theme (changing this will change the accent color site wide)
-- **Social Links**: Email, LinkedIn, Twitter, GitHub (all optional)
-- **About Section**: Personal bio/description
-- **Skills**: List of technical skills
-- **Projects**: Project showcase with descriptions and links
-- **Experience**: Work history with bullet points
-- **Education**: Educational background and achievements
-
-If skills, projects, experience, or education are removed from the config, those sections will be hidden entirely.
-
-### Example structures
-
-Here's what the config data structure looks like for each section:
-
-#### Basic Information
-```typescript
-name: "Your Name",
-title: "Your Job Title",
-description: "Brief site description",
-accentColor: "#1d4ed8", // Hex color for theme
-```
-
-#### Social Links (all optional)
-```typescript
-social: {
-  email: "your-email@example.com",
-  linkedin: "https://linkedin.com/in/yourprofile",
-  twitter: "https://twitter.com/yourprofile", 
-  github: "https://github.com/yourusername",
-}
-```
-
-#### About Section
-```typescript
-aboutMe: "A paragraph describing yourself, your background, interests, and what you're passionate about. This appears in the About section of your portfolio."
-```
-
-#### Skills
-```typescript
-skills: ["JavaScript", "React", "Node.js", "Python", "AWS", "Docker"]
-```
-
-#### Projects
-```typescript
-projects: [
-  {
-    name: "Project Name",
-    description: "Brief description of what the project does and its impact",
-    link: "https://github.com/yourusername/project",
-    skills: ["React", "Node.js", "AWS"], // Technologies used
-  }
-]
-```
-
-#### Experience
-```typescript
-experience: [
-  {
-    company: "Company Name",
-    title: "Your Job Title",
-    dateRange: "Jan 2022 - Present",
-    bullets: [
-      "Led development of microservices architecture serving 1M+ users",
-      "Reduced API response times by 40% through optimization",
-      "Mentored team of 5 junior developers",
-    ],
-  }
-]
-```
-
-#### Education
-```typescript
-education: [
-  {
-    school: "University Name",
-    degree: "Bachelor of Science in Computer Science",
-    dateRange: "2014 - 2018",
-    achievements: [
-      "Graduated Magna Cum Laude with 3.8 GPA",
-      "Dean's List all semesters",
-      "President of Computer Science Club"
-    ]
-  }
-]
-```
-
-### Icons
-
-The template uses [Tabler Icons](https://tabler.io/icons) for all icons. If you wish to add more icons and have it look consistent with what's already there, you can browse through their extensive icon library.
-
-## Project Structure
+## Project structure
 
 ```
-devportfolio/
-├── public/
-│   └── favicon.svg          # Site favicon
-├── src/
-│   ├── components/          # Astro components
-│   │   ├── About.astro      # About section
-│   │   ├── Education.astro  # Education section
-│   │   ├── Experience.astro # Work experience section
-│   │   ├── Footer.astro     # Site footer
-│   │   ├── Header.astro     # Navigation header
-│   │   ├── Hero.astro       # Hero/intro section
-│   │   └── Projects.astro   # Projects showcase
-│   ├── pages/
-│   │   └── index.astro      # Main page layout
-│   ├── styles/
-│   │   └── global.css       # Global styles
-│   └── config.ts            # Site configuration
-├── astro.config.mjs         # Astro configuration
-├── package.json             # Project dependencies
-├── tailwind.config.js       # Tailwind configuration
-└── tsconfig.json            # TypeScript configuration
+src/
+├── config.ts            # All site content: route, flight log, skills, about, links
+├── lib/chart.ts         # Generates the hero chart SVG
+├── components/          # Header, Hero, Work, Log, Skills, Footer
+├── pages/index.astro    # Page layout and meta tags
+└── styles/global.css    # Colour tokens (light and dark) and shared classes
+public/
+├── favicon.svg
+└── resume.pdf           # Web copy of the resume
 ```
 
-## Local Development
+To change content, edit `src/config.ts`. Components only read from it.
 
-If you'd like to run it locally:
+## Running locally
 
 ```
-git clone https://github.com/RyanFitzgerald/devportfolio.git
-cd devportfolio
 npm install
-```
-
-After that, start up the Astro dev server with:
-
-```
-npm run dev
+npm run dev       # dev server at http://localhost:4321
+npm run build     # production build in dist/
+npm run preview   # serve the production build
 ```
 
 ## Deployment
 
-The template can be deployed to any static hosting service easily (and in most cases, completely free). Here are some options:
+Pushing to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages. The domain is registered with Cloudflare, and its DNS points at GitHub Pages.
 
-- To deploy with Netlify, [click here](https://docs.astro.build/en/guides/deploy/netlify/).
-- To deploy with Vercel, [click here](https://docs.astro.build/en/guides/deploy/vercel/).
-- To deploy with GitHub Pages, [click here](https://docs.astro.build/en/guides/deploy/github/).
-- To deploy with Cloudflare Pages, [click here](https://docs.astro.build/en/guides/deploy/cloudflare/).
-- To deploy with Render, [click here](https://docs.astro.build/en/guides/deploy/render/).
+The build reads the site URL and base path from the Pages configuration, so it works on both `tomiwa.me` and `oolumuyiwa.github.io/devportfolio`.
 
-Want to deploy somewhere else? Find more guides [here](https://docs.astro.build/en/guides/deploy/).
+## Credits
 
-## Changelog
-
-To view the changelog, see CHANGELOG.md.
-
-## License
-
-This project is fully and completely MIT. See LICENSE.md.
-
-## Questions?
-
-Feel free to reach out on [X (Twitter)](https://x.com/rfitzio) if you have any questions or need help.
+Started from Ryan Fitzgerald's [devportfolio](https://github.com/RyanFitzgerald/devportfolio) template, since redesigned and rewritten. MIT licensed; see [LICENSE.md](LICENSE.md).
