@@ -59,16 +59,18 @@ function terrain() {
 }
 
 function water() {
-  const sound: Pt[] = [
-    [1060, -40], [1010, 60], [1035, 150], [1000, 230], [1050, 320],
-    [1120, 380], [1180, 430], [1260, 440], [1260, -40],
+  // Atlantic coastline down the east edge, near the East Coast waypoints.
+  const atlantic: Pt[] = [
+    [1270, 280], [1210, 300], [1192, 380], [1208, 460], [1188, 540],
+    [1170, 610], [1140, 680], [1150, 760], [1270, 760],
   ];
-  const lake: Pt[] = [[505, 330], [550, 302], [600, 315], [612, 360], [570, 388], [520, 378]];
+  // Puget Sound, west of the Seattle waypoint.
+  const sound: Pt[] = [[505, 300], [548, 272], [596, 296], [604, 350], [566, 386], [516, 368]];
   const style = `fill="var(--sea)" stroke="var(--sea-ink)" stroke-width="1.4"`;
   // a second, inset shoreline line gives the chart's "vignette" water edge
-  return `<path d="${closed(sound)}" ${style}/>` +
-    `<path d="${closed(sound.map(([x, y]) => [x + 14, y + 4] as Pt))}" fill="none" stroke="var(--sea-ink)" stroke-opacity=".35"/>` +
-    `<path d="${closed(lake)}" ${style}/>`;
+  return `<path d="${closed(atlantic)}" ${style}/>` +
+    `<path d="${closed(atlantic.map(([x, y]) => [x + 14, y + 4] as Pt))}" fill="none" stroke="var(--sea-ink)" stroke-opacity=".35"/>` +
+    `<path d="${closed(sound)}" ${style}/>`;
 }
 
 function grid() {
@@ -103,10 +105,13 @@ function rose(cx: number, cy: number, rad: number) {
   return out;
 }
 
+// Laid out by real direction, not to scale: Vassar (Poughkeepsie, NY), then
+// a short leg south-west to the DC area, then the long leg west-north-west
+// to Seattle. Everything stays right of the hero's legend panel.
 export const routePts: Pt[] = [
-  [650, 560],
-  [860, 420],
-  [1030, 240],
+  [1060, 300],
+  [964, 415],
+  [700, 263],
 ];
 
 const bearing = (a: Pt, b: Pt) =>
@@ -126,7 +131,10 @@ export function chartMarkup(route: Waypoint[], mode: "full" | "compact") {
   if (mode === "full") {
     for (let i = 0; i < pts.length - 1; i++) {
       const [a, b] = [pts[i], pts[i + 1]];
-      const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+      let ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+      // keep the label upright when the leg runs right to left
+      if (ang > 90) ang -= 180;
+      else if (ang < -90) ang += 180;
       const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
       out += `<text class="course" transform="translate(${f(mx)},${f(my)}) rotate(${f(ang)}) translate(0,-14)" text-anchor="middle">${String(bearing(a, b)).padStart(3, "0")}°</text>`;
     }
@@ -140,14 +148,19 @@ export function chartMarkup(route: Waypoint[], mode: "full" | "compact") {
     const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
     const wp = { code: esc(raw.code), name: esc(raw.name), detail: esc(raw.detail) };
     if (mode === "full") {
-      const bx = i === 2 ? x - 316 : x + 24, by = i === 2 ? y - 60 : y + 16;
+      // VSR: up and left; AWS: below and right; MSFT: under the compass rose.
+      const offsets: Pt[] = [[-220, -86], [24, 18], [-98, 118]];
+      const [ox, oy] = offsets[i] ?? [24, 16];
+      const bx = x + ox, by = y + oy;
       out += `<g class="block" transform="translate(${bx},${by})">` +
         `<rect width="196" height="70" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>` +
         `<text x="12" y="24" class="b-code">${wp.code}</text>` +
         `<text x="12" y="44" class="b-name">${wp.name}</text>` +
         `<text x="12" y="61" class="b-detail">${wp.detail}</text></g>`;
     } else {
-      out += `<text x="${x + 22}" y="${y + 36}" class="c-code">${wp.code}</text>`;
+      // MSFT's label goes under the compass rose, clear of the course line
+      const [lx, ly] = i === 2 ? [x - 28, y + 132] : [x + 22, y + 36];
+      out += `<text x="${lx}" y="${ly}" class="c-code">${wp.code}</text>`;
     }
   });
 
