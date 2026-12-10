@@ -38,6 +38,7 @@ export const siteConfig = {
     "Skydiving",
     "Helicopter flight training",
     "Boxing",
+    "Running",
     "Yoga",
     "Chess",
     "Scrabble",
