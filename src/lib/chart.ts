@@ -152,7 +152,9 @@ export function chartMarkup(route: Waypoint[], mode: "full" | "compact") {
   });
 
   const last = bearing(pts[1], pts[2]) - 90;
-  out += `<g class="plane-anim">${plane}<animateMotion dur="3.6s" begin="0s" fill="freeze" rotate="auto" path="${d}" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/></g>`;
+  // Flies on load, then again every 60 s (3.6 s flight + 56.4 s parked at the last waypoint).
+  const fly = `fly-${mode}`;
+  out += `<g class="plane-anim">${plane}<animateMotion id="${fly}" dur="3.6s" begin="0s;${fly}.end+56.4s" fill="freeze" rotate="auto" path="${d}" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/></g>`;
   out += `<g class="plane-static" transform="translate(${pts[2][0]},${pts[2][1]}) rotate(${last})">${plane}</g>`;
   return out;
 }

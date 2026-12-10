@@ -8,6 +8,7 @@ import Footer from "../components/Footer.astro";
 import { siteConfig } from "../config";
 import "../styles/global.css";
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const canonical = new URL(base, Astro.site).href;
 ---
 
 <html lang="en">
@@ -19,6 +20,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <meta name="description" content={siteConfig.description} />
     <meta property="og:title" content={`${siteConfig.name} · ${siteConfig.title}`} />
     <meta property="og:description" content={siteConfig.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#fbfbf2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1c24" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />

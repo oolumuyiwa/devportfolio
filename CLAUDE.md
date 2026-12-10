@@ -27,6 +27,6 @@ npm run preview   # Preview production build
 - Fonts: Overpass (display and text) and Overpass Mono (chart data, labels), from Google Fonts.
 - Colours come from CSS variables in global.css; magenta (`--magenta`) marks the course line and what matters most.
 - Below 1080px the hero switches to a stacked layout with a compact chart and an HTML waypoint list.
-- Asset URLs must be prefixed with `import.meta.env.BASE_URL` so the site works on both a custom domain and `<user>.github.io/devportfolio`.
+- Asset URLs must be prefixed with `import.meta.env.BASE_URL` so the site works on both the custom domain (https://tomiwa.me, registered at Cloudflare) and `<user>.github.io/devportfolio`.
 - Deployment: `.github/workflows/deploy.yml` builds and publishes to GitHub Pages on push to `master`.
 - Do not commit the local `Daniel Olumuyiwa Resume.*` files; they contain the phone number and are gitignored.

@@ -26,6 +26,9 @@
   --magenta: #d6127e;
   --panel: #ffffff;
   --halo: #fbfbf2;
+  --on-accent: #ffffff;
+  --foot-bg: #13242e;
+  --foot-ink: #fbfbf2;
   color-scheme: light;
 }
 
@@ -44,6 +47,8 @@
     --magenta: #ff4fa3;
     --panel: #10222b;
     --halo: #0d1c24;
+    --foot-bg: #06121a;
+    --foot-ink: #e8efe9;
     color-scheme: dark;
   }
 }
@@ -145,7 +150,7 @@ a {
 .btn-primary {
   background: var(--magenta);
   border-color: var(--magenta);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-ghost {
