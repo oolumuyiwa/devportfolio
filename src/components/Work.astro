@@ -1,0 +1,378 @@
+---
+// Two case studies, each with its own diagram drawn in HTML so it reflows on phones.
+const versions = ["v1.0", "v1.1", "v1.2", "…", "v1.30", "v1.31"];
+const partners = ["Partner A", "Partner B", "Partner C", "Partner D"];
+const channels = [
+  { title: "Local MCP server", via: "CLI", who: "Developers wiring Teams into their own agents" },
+  { title: "Remote MCP · REST · A2A", via: "Endpoint", who: "Apps and agents calling Teams over the network" },
+  { title: "Microsoft 365 Copilot", via: "Built in", who: "Copilot Chat, Researcher, Analyst and other agents" },
+];
+---
+
+<section id="work" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Selected work</span>
+      <h2>Where apps and AI agents plug into Microsoft 365</h2>
+    </div>
+
+    <article class="case">
+      <div class="case-text">
+        <h3>Re-architecting the App Package Library</h3>
+        <p>
+          Every Microsoft 365 app ships a manifest that says what it can do. The App Package Library turns
+          that manifest into something each product team can use. It had grown on auto-generated classes and
+          AutoMapper, with logic copied for every partner, so a new manifest version meant thousands of
+          lines of near-identical code.
+        </p>
+        <p>
+          I rebuilt it around DOM-based parsing: the manifest is read once, each feature is defined in one place,
+          and every downstream partner reads from that single definition.
+        </p>
+        <div class="readouts">
+          <div><b>10,000 → 10</b><span>lines to add a manifest version</span></div>
+          <div><b>2 wk → 2 hr</b><span>to support a new feature</span></div>
+        </div>
+      </div>
+
+      <figure class="diagram arch" aria-label="Before and after diagram of the App Package Library">
+        <div class="pane">
+          <div class="pane-head mono"><span>Before</span><span>per version, per partner</span></div>
+          <div class="grid-before">
+            {versions.map((v) => (
+              <div class="vrow">
+                <span class="chip v mono">{v}</span>
+                {partners.map(() => <span class="cell" />)}
+              </div>
+            ))}
+          </div>
+          <p class="cap">Generated classes and mappings repeated for each version and partner</p>
+        </div>
+        <div class="pane after">
+          <div class="pane-head mono"><span>After</span><span>defined once</span></div>
+          <div class="flow">
+            <span class="chip v mono">any version</span>
+            <span class="arrow" aria-hidden="true"></span>
+            <span class="chip core">DOM parser</span>
+            <span class="arrow" aria-hidden="true"></span>
+            <span class="chip core">feature, defined once</span>
+          </div>
+          <div class="fan">
+            {partners.map((p) => <span class="chip p">{p}</span>)}
+          </div>
+        </div>
+      </figure>
+    </article>
+
+    <article class="case flip">
+      <div class="case-text">
+        <h3>Teams MCP Server for Work IQ</h3>
+        <p>
+          I built the Model Context Protocol server that gives AI agents access to Microsoft Teams, exposing
+          25+ Teams messaging APIs as tools an agent can call.
+        </p>
+        <p>
+          One server, three ways in. Developers run it locally, apps and agents call it remotely, and it ships
+          inside every Microsoft 365 Copilot experience.
+        </p>
+        <div class="readouts">
+          <div><b>25+</b><span>Teams messaging APIs as agent tools</span></div>
+          <div><b>3</b><span>ways to reach it, one codebase (Python)</span></div>
+        </div>
+      </div>
+
+      <figure class="diagram mcp" aria-label="Diagram of the Teams MCP Server and the three ways it is reached">
+        <div class="hub">
+          <span class="mono hub-tag">MCP server</span>
+          <b>Teams MCP Server</b>
+          <span>25+ messaging APIs as tools</span>
+        </div>
+        <ul class="spokes">
+          {channels.map((c) => (
+            <li>
+              <span class="mono via">{c.via}</span>
+              <b>{c.title}</b>
+              <span>{c.who}</span>
+            </li>
+          ))}
+        </ul>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<style>
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+    padding: clamp(28px, 4vw, 48px) 0;
+    border-top: 2px solid var(--ink);
+  }
+  .case + .case {
+    margin-top: clamp(16px, 3vw, 32px);
+  }
+  .flip .case-text {
+    order: 2;
+  }
+  h3 {
+    margin: 0 0 14px;
+    font: 800 clamp(26px, 2.8vw, 34px)/1.1 "Overpass", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .case-text p {
+    margin: 0 0 14px;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  .readouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .readouts div {
+    border-left: 4px solid var(--magenta);
+    padding: 2px 0 2px 14px;
+  }
+  .readouts b {
+    display: block;
+    font: 800 clamp(26px, 3vw, 34px)/1.1 "Overpass", sans-serif;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .readouts span {
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  .diagram {
+    margin: 0;
+    background: var(--land);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    padding: clamp(14px, 2vw, 22px);
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .arch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+  .pane {
+    background: var(--panel);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+  .pane-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+  }
+  .pane-head span:first-child {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .after .pane-head span:first-child {
+    color: var(--magenta);
+  }
+  .grid-before {
+    display: grid;
+    gap: 5px;
+  }
+  .vrow {
+    display: grid;
+    grid-template-columns: 4.4em repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    align-items: center;
+  }
+  .cell {
+    height: 20px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(135deg, var(--contour) 0 2px, transparent 2px 6px);
+    opacity: 0.55;
+    border: 1px solid color-mix(in srgb, var(--contour) 60%, transparent);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1.5px solid var(--ink);
+    background: var(--panel);
+    white-space: nowrap;
+  }
+  .chip.v {
+    font-weight: 500;
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+  .chip.core {
+    background: var(--magenta);
+    border-color: var(--magenta);
+    color: #fff;
+  }
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .arrow {
+    width: 2px;
+    height: 16px;
+    background: var(--magenta);
+    position: relative;
+  }
+  .arrow::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    bottom: -2px;
+    border: 6px solid transparent;
+    border-top-color: var(--magenta);
+    border-bottom: 0;
+  }
+  .fan {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px solid var(--magenta);
+  }
+  .cap {
+    margin: auto 0 0;
+    padding-top: 12px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .mcp {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 0;
+  }
+  .hub {
+    display: grid;
+    gap: 4px;
+    padding: 18px;
+    background: var(--magenta);
+    color: #fff;
+    border-radius: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .hub b {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .hub span {
+    font-size: 14px;
+  }
+  .hub-tag {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  .spokes {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 28px;
+    display: grid;
+    gap: 10px;
+    position: relative;
+  }
+  .spokes::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    border-top: 3px solid var(--magenta);
+  }
+  .spokes li {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+  }
+  .spokes li::before {
+    content: "";
+    position: absolute;
+    left: -15px;
+    top: 50%;
+    width: 14px;
+    border-top: 3px solid var(--magenta);
+  }
+  .spokes::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 30px;
+    bottom: 30px;
+    border-left: 3px solid var(--magenta);
+  }
+  .via {
+    font-size: 12px;
+    color: var(--magenta);
+    font-weight: 700;
+  }
+  .spokes b {
+    font-size: 16px;
+  }
+  .spokes span:last-child {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .case {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .flip .case-text {
+      order: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .arch {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mcp {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .spokes {
+      padding: 24px 0 0 0;
+    }
+    .spokes::before {
+      left: 50%;
+      top: 0;
+      width: 0;
+      height: 12px;
+      border-top: 0;
+      border-left: 3px solid var(--magenta);
+    }
+    .spokes::after,
+    .spokes li::before {
+      display: none;
+    }
+  }
+</style>
